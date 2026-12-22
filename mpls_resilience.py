@@ -302,7 +302,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     audit = commands.add_parser("audit", help="Audit every reachable ordered IGP route and primary next hop")
     audit.add_argument("topology")
-    audit.add_argument("--format", choices=["summary", "json", "csv"], default="summary")
+    audit.add_argument("--format", choices=["summary", "json", "csv", "html"], default="summary")
     audit.add_argument("--output", help="Create a new output file (never overwrite)")
     route = commands.add_parser("path", help="Model one route with an optional link/node failure")
     route.add_argument("topology")
@@ -325,6 +325,9 @@ def main(argv=None):
                 write_cases(report, stream)
             elif args.format == "json":
                 print(json.dumps(report, indent=2, allow_nan=False), file=stream)
+            elif args.format == "html":
+                from resilience_dashboard import render_dashboard
+                stream.write(render_dashboard(topology, report))
             else:
                 print(format_summary(report), file=stream)
         if args.output:

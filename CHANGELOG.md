@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add self-contained interactive HTML Failure Lab and offline topology visualisation.
+- Add branded README, rendered CLI result images and fictional demo report.
+- Test HTML payload integrity and safe embedding of router identifiers.
+
 ## 0.1.0 — 2026-12-22
 
 - Initial offline, vendor-neutral CLI for logical point-to-point IGP topologies.
