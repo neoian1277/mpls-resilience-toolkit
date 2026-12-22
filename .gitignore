@@ -14,3 +14,16 @@ dist/
 report*.json
 private/
 live/
+
+# Generated OSPF reports and raw capture folders (may contain confidential data)
+ospf-captures*/
+ospf-output*/
+ospf-audit.json
+ospf-topology.dot
+ospf-topology.drawio
+ospf-links.csv
+ospf-findings.csv
+topology.json
+resilience-report.html
+resilience-report.json
+ospf-neighbors.csv

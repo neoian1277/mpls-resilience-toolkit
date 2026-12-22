@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="OSPF area 0.0.0.0">
+    <mxGraphModel dx="1440" dy="680" grid="1" gridSize="10" page="1" pageWidth="1440" pageHeight="680" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" vertex="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=19;fontColor=#17354b;fontStyle=1;" value="OSPF topology · area 0.0.0.0 · process 100&lt;br&gt;6 observed routers | 7 confirmed logical links | Reciprocal point-to-point model">
+          <mxGeometry x="50" y="20" width="1340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef6fa;strokeColor=#9ab5c6;align=left;spacing=12;fontColor=#17354b;fontSize=12;" value="Teal: reciprocal LSA · Amber: asymmetric cost · Solid red: cut link/router · Dashed red: unresolved evidence&lt;br&gt;Costs are outbound/return; logical adjacencies, not cables. Stub prefixes and unsupported transit networks excluded.">
+          <mxGeometry x="50" y="570" width="1340" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6881B3;fontColor=#17354b;strokeWidth=2;fontStyle=1;fontSize=13;" value="CORE-ALPHA&lt;br&gt;192.0.2.1">
+          <mxGeometry x="640" y="120" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6881B3;fontColor=#17354b;strokeWidth=2;fontStyle=1;fontSize=13;" value="CORE-BETA&lt;br&gt;192.0.2.2">
+          <mxGeometry x="1070" y="210" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#bf394a;fontColor=#17354b;strokeWidth=2;fontStyle=1;fontSize=13;" value="PE-NORTH&lt;br&gt;192.0.2.3&lt;br&gt;CUT ROUTER">
+          <mxGeometry x="1070" y="400" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6881B3;fontColor=#17354b;strokeWidth=2;fontStyle=1;fontSize=13;" value="PE-SOUTH&lt;br&gt;192.0.2.4">
+          <mxGeometry x="640" y="500" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6881B3;fontColor=#17354b;strokeWidth=2;fontStyle=1;fontSize=13;" value="PE-EAST&lt;br&gt;192.0.2.5">
+          <mxGeometry x="210" y="400" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6881B3;fontColor=#17354b;strokeWidth=2;fontStyle=1;fontSize=13;" value="PE-WEST&lt;br&gt;192.0.2.6">
+          <mxGeometry x="210" y="210" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" edge="1" source="4" target="5" value="CORE-ALPHA → CORE-BETA: 10 | reverse: 12&lt;br&gt;TenGigabitEthernet0/0/0 / ?" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#b47819;fontColor=#b47819;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" edge="1" source="4" target="6" value="CORE-ALPHA → PE-NORTH: 10 | reverse: 10&lt;br&gt;TenGigabitEthernet0/0/1 / ?" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#197c73;fontColor=#197c73;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" edge="1" source="4" target="7" value="CORE-ALPHA → PE-SOUTH: 10 | reverse: 10&lt;br&gt;BDI100 / ?" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#197c73;fontColor=#197c73;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" edge="1" source="5" target="6" value="CORE-BETA → PE-NORTH: 15 | reverse: 15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#197c73;fontColor=#197c73;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" edge="1" source="5" target="8" value="CORE-BETA → PE-EAST: 12 | reverse: 14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#b47819;fontColor=#b47819;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" edge="1" source="6" target="9" value="PE-NORTH → PE-WEST: 20 | reverse: 20 | CUT LINK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#bf394a;fontColor=#bf394a;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" edge="1" source="7" target="8" value="PE-SOUTH → PE-EAST: 15 | reverse: 15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#197c73;fontColor=#197c73;labelBackgroundColor=#ffffff;fontSize=11;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,17 @@
+digraph ospf {
+  // Logical OSPF adjacencies; arrows are layout-only.
+  // Directional costs are in captions; no physical media/speed assumed.
+  r1 [kind=router, label="CORE-ALPHA", notes="OSPF router ID 192.0.2.1; area 0.0.0.0; logical LSDB observation"];
+  r2 [kind=router, label="CORE-BETA", notes="OSPF router ID 192.0.2.2; area 0.0.0.0; logical LSDB observation"];
+  r3 [kind=router, label="PE-NORTH", notes="OSPF router ID 192.0.2.3; area 0.0.0.0; logical LSDB observation; CUT ROUTER in captured model", color="#b53446"];
+  r4 [kind=router, label="PE-SOUTH", notes="OSPF router ID 192.0.2.4; area 0.0.0.0; logical LSDB observation"];
+  r5 [kind=router, label="PE-EAST", notes="OSPF router ID 192.0.2.5; area 0.0.0.0; logical LSDB observation"];
+  r6 [kind=router, label="PE-WEST", notes="OSPF router ID 192.0.2.6; area 0.0.0.0; logical LSDB observation"];
+  r1 -> r2 [label="CORE-ALPHA → CORE-BETA: 10 | reverse: 12", color="#b47819", taillabel="TenGigabitEthernet0/0/0"];
+  r1 -> r3 [label="CORE-ALPHA → PE-NORTH: 10 | reverse: 10", taillabel="TenGigabitEthernet0/0/1"];
+  r1 -> r4 [label="CORE-ALPHA → PE-SOUTH: 10 | reverse: 10", taillabel="BDI100"];
+  r2 -> r3 [label="CORE-BETA → PE-NORTH: 15 | reverse: 15"];
+  r2 -> r5 [label="CORE-BETA → PE-EAST: 12 | reverse: 14", color="#b47819"];
+  r3 -> r6 [label="PE-NORTH → PE-WEST: 20 | reverse: 20 | CUT LINK", color="#bf394a"];
+  r4 -> r5 [label="PE-SOUTH → PE-EAST: 15 | reverse: 15"];
+}

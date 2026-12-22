@@ -19,4 +19,4 @@ mpls-resilience = "mpls_resilience:main"
 Repository = "https://github.com/neoian1277/mpls-resilience-toolkit"
 
 [tool.setuptools]
-py-modules = ["mpls_resilience", "resilience_dashboard"]
+py-modules = ["mpls_resilience", "resilience_dashboard", "ospf_import"]
