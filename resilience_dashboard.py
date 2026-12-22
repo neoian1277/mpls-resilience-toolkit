@@ -6,6 +6,7 @@ def render_dashboard(topology, report):
     """Return standalone HTML; topology strings are never interpolated into HTML."""
     payload = {
         "routers": list(topology.routers),
+        "mpls_candidate_links": sum(link.mpls for link in topology.links),
         "links": [{"a": link.a, "b": link.b, "ab": link.cost_ab,
                    "ba": link.cost_ba, "up": link.up} for link in topology.links],
         **report,
@@ -39,7 +40,7 @@ main{max-width:1440px;margin:auto;padding:28px 36px 40px}header{display:flex;gap
 <div class="kpi"><div class="eyebrow">Link protection · LFA</div><div id="linkPct" class="big mint"></div><div id="linkCaption" class="sub"></div><div class="bar"><i id="linkBar"></i></div></div>
 <div class="kpi"><div class="eyebrow">Node protection · LFA</div><div id="nodePct" class="big amber"></div><div id="nodeCaption" class="sub"></div><div class="bar amber"><i id="nodeBar"></i></div></div>
 <div class="kpi"><div class="eyebrow">Topology</div><div id="routers" class="big blue"></div><div id="links" class="sub"></div></div>
-<div class="kpi"><div class="eyebrow">Endpoint observations</div><div id="findings" class="big amber"></div><div class="sub">Review or unknown · not automatic faults</div></div>
+<div class="kpi"><div class="eyebrow">Endpoint observations</div><div id="findings" class="big amber"></div><div id="endpointCaption" class="sub">Review or unknown · not automatic faults</div></div>
 </section>
 <section class="workspace">
 <div class="panel"><div class="panelhead"><h2>Topology &amp; alternate next hops</h2><span class="pill" id="mapLabel">IGP model</span></div><div class="topology"><canvas id="map" role="img" aria-label="Topology diagram; selected primary failure and eligible local alternate neighbors. See protection result for text details."></canvas></div><div class="legend"><span><i class="dot" style="background:#647c96"></i>Active link</span><span><i class="dot" style="background:#ff7188"></i>Selected failure</span><span><i class="dot" style="background:#52e0b6"></i>LFA next hop</span><span><i class="dot" style="background:#79b8ff"></i>Destination</span><span><i class="dot" style="background:#ffc56e"></i>Source</span></div><p class="note">Highlighted alternatives are local next hops, not verified forwarding paths. Dashed gray links are inactive.</p></div>
@@ -65,9 +66,11 @@ put("linkPct",percent(s.link_lfa_percent));put("nodePct",percent(s.node_lfa_perc
 put("linkCaption",s.link_lfa_protected+" / "+s.link_cases+" eligible cases");put("nodeCaption",s.node_lfa_protected+" / "+s.node_cases+" eligible cases");
 $("linkBar").style.width=(s.link_lfa_percent||0)+"%";$("nodeBar").style.width=(s.node_lfa_percent||0)+"%";
 put("routers",s.routers+" routers");put("links",s.active_links+" / "+s.links+" active links · "+s.unreachable_ordered_pairs+" unreachable pairs");
-put("findings",s.mpls_endpoint_findings);put("findingLabel",s.mpls_endpoint_findings+" findings");
+const assessed=data.mpls_candidate_links>0;
+put("findings",assessed?s.mpls_endpoint_findings:"N/A");put("findingLabel",assessed?s.mpls_endpoint_findings+" findings":"Not assessed");
+if(!assessed)put("endpointCaption","No MPLS-tagged adjacencies supplied");
 for(const f of data.findings){const tr=document.createElement("tr");for(const v of [f.router,f.peer,f.link_up?"Active":"Inactive",f.check==="ldp_sync"?"LDP–IGP sync":"BFD",f.observed,f.category]){const td=document.createElement("td");td.textContent=v;tr.append(td)}$("auditRows").append(tr)}
-if(!data.findings.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="No endpoint findings for supplied MPLS adjacencies.";tr.append(td);$("auditRows").append(tr)}
+if(!data.findings.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent=assessed?"No endpoint findings for supplied MPLS adjacencies.":"Endpoint state not assessed; no MPLS candidate adjacencies supplied.";tr.append(td);$("auditRows").append(tr)}
 const src=$("source"),dst=$("dest"),hop=$("primary");let mode="link";
 function fill(el,values,preferred){const old=preferred===undefined?el.value:preferred;el.replaceChildren();for(const value of values){const o=document.createElement("option");o.value=value;o.textContent=value;el.append(o)}if(values.includes(old))el.value=old;el.disabled=!values.length}
 fill(src,data.routers);

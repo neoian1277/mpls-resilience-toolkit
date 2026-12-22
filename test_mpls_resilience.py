@@ -135,6 +135,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(payload["summary"], report["summary"])
         self.assertEqual(payload["cases"], report["cases"])
         self.assertEqual(payload["routers"], ["A", "B", "C"])
+        self.assertEqual(payload["mpls_candidate_links"], 0)
         self.assertIn("default-src 'none'", html)
 
     def test_router_ids_cannot_close_data_script(self):

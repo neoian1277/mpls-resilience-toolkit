@@ -304,6 +304,14 @@ def main(argv=None):
     audit.add_argument("topology")
     audit.add_argument("--format", choices=["summary", "json", "csv", "html"], default="summary")
     audit.add_argument("--output", help="Create a new output file (never overwrite)")
+    ospf = commands.add_parser("ospf", help="Import a saved Cisco OSPFv2 Router-LSA database and export editable diagrams")
+    ospf.add_argument("capture", help="Text output of the detailed router-LSA show command")
+    ospf.add_argument("--process", help="OSPF process from the selected capture")
+    ospf.add_argument("--area", help="Area as decimal or dotted IPv4 ID")
+    ospf.add_argument("--names", help="Optional JSON object mapping router IDs to unique hostnames")
+    ospf.add_argument("--neighbors", action="append", default=[], metavar="ROUTER-ID=FILE",
+                      help="Optional saved neighbor summary from this process/area; repeat per observer")
+    ospf.add_argument("--output-dir", required=True, help="Create a new directory for audit and topology exports")
     route = commands.add_parser("path", help="Model one route with an optional link/node failure")
     route.add_argument("topology")
     route.add_argument("--source", required=True)
@@ -313,6 +321,13 @@ def main(argv=None):
     failures.add_argument("--fail-node")
     args = parser.parse_args(argv)
     try:
+        if args.command == "ospf":
+            from ospf_import import OspfError, run
+            try:
+                return run(args)
+            except (OspfError, OSError, UnicodeError) as exc:
+                print(f"Error: {exc}", file=sys.stderr)
+                return 1
         topology = read_topology(args.topology)
         if args.command == "path":
             result = simulate(topology, args.source, args.destination,

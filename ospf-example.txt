@@ -1,0 +1,145 @@
+DEMO-CORE#show ip ospf database router
+OSPF Router with ID (192.0.2.1) (Process ID 100)
+Router Link States (Area 0.0.0.0)
+
+  LS age: 42
+  LS Type: Router Links
+  Link State ID: 192.0.2.1
+  Advertising Router: 192.0.2.1
+  LS Seq Number: 80000001
+  Number of Links: 4
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.2
+    (Link Data) Router Interface address: 198.51.100.2
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 10
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.3
+    (Link Data) Router Interface address: 198.51.100.4
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 10
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.4
+    (Link Data) Router Interface address: 198.51.100.8
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 10
+   Link connected to: a Stub Network
+    (Link ID) Network/subnet number: 192.0.2.1
+    (Link Data) Network Mask: 255.255.255.255
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 0
+
+  LS age: 42
+  LS Type: Router Links
+  Link State ID: 192.0.2.2
+  Advertising Router: 192.0.2.2
+  LS Seq Number: 80000001
+  Number of Links: 4
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.1
+    (Link Data) Router Interface address: 198.51.100.3
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 12
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.3
+    (Link Data) Router Interface address: 198.51.100.6
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 15
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.5
+    (Link Data) Router Interface address: 198.51.100.10
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 12
+   Link connected to: a Stub Network
+    (Link ID) Network/subnet number: 192.0.2.2
+    (Link Data) Network Mask: 255.255.255.255
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 0
+
+  LS age: 42
+  LS Type: Router Links
+  Link State ID: 192.0.2.3
+  Advertising Router: 192.0.2.3
+  LS Seq Number: 80000001
+  Number of Links: 4
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.1
+    (Link Data) Router Interface address: 198.51.100.5
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 10
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.2
+    (Link Data) Router Interface address: 198.51.100.7
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 15
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.6
+    (Link Data) Router Interface address: 198.51.100.14
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 20
+   Link connected to: a Stub Network
+    (Link ID) Network/subnet number: 192.0.2.3
+    (Link Data) Network Mask: 255.255.255.255
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 0
+
+  LS age: 42
+  LS Type: Router Links
+  Link State ID: 192.0.2.4
+  Advertising Router: 192.0.2.4
+  LS Seq Number: 80000001
+  Number of Links: 3
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.1
+    (Link Data) Router Interface address: 198.51.100.9
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 10
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.5
+    (Link Data) Router Interface address: 198.51.100.12
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 15
+   Link connected to: a Stub Network
+    (Link ID) Network/subnet number: 192.0.2.4
+    (Link Data) Network Mask: 255.255.255.255
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 0
+
+  LS age: 42
+  LS Type: Router Links
+  Link State ID: 192.0.2.5
+  Advertising Router: 192.0.2.5
+  LS Seq Number: 80000001
+  Number of Links: 3
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.2
+    (Link Data) Router Interface address: 198.51.100.11
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 14
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.4
+    (Link Data) Router Interface address: 198.51.100.13
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 15
+   Link connected to: a Stub Network
+    (Link ID) Network/subnet number: 192.0.2.5
+    (Link Data) Network Mask: 255.255.255.255
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 0
+
+  LS age: 42
+  LS Type: Router Links
+  Link State ID: 192.0.2.6
+  Advertising Router: 192.0.2.6
+  LS Seq Number: 80000001
+  Number of Links: 2
+   Link connected to: another Router (point-to-point)
+    (Link ID) Neighboring Router ID: 192.0.2.3
+    (Link Data) Router Interface address: 198.51.100.15
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 20
+   Link connected to: a Stub Network
+    (Link ID) Network/subnet number: 192.0.2.6
+    (Link Data) Network Mask: 255.255.255.255
+    Number of TOS metrics: 0
+    TOS 0 Metrics: 0

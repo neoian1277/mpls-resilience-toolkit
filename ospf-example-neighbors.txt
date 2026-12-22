@@ -1,0 +1,5 @@
+DEMO-CORE#show ip ospf neighbor
+Neighbor ID     Pri   State      Dead Time    Address          Interface
+192.0.2.2       0     FULL/-     00:00:36     198.51.100.3    TenGigabitEthernet0/0/0
+192.0.2.3       0     FULL/-     00:00:35     198.51.100.5    TenGigabitEthernet0/0/1
+192.0.2.4       0     FULL/-     00:00:39     198.51.100.9    BDI100
