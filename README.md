@@ -1,4 +1,17 @@
+<p align="center">
+  <img src="banner.jpg" alt="MPLS Resilience Toolkit — Built in Zambia, open source. Cyberpunk cat network engineer." width="100%">
+</p>
+
 # MPLS Resilience Toolkit
+
+<p>
+  <a href="LICENSE"><img alt="MIT licensed" src="https://img.shields.io/badge/license-MIT-52e0b6?style=flat-square"></a>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-79b8ff?style=flat-square">
+  <img alt="Runtime dependencies: zero" src="https://img.shields.io/badge/runtime%20dependencies-0-52e0b6?style=flat-square">
+  <a href="https://github.com/neoian1277/mpls-resilience-toolkit/releases"><img alt="Alpha releases" src="https://img.shields.io/badge/status-alpha-ffc56e?style=flat-square"></a>
+</p>
+
+[Quick start](#quick-start) · [Failure Lab](#failure-lab) · [Input format](#input-format) · [Contributing](#contributing)
 
 **Understand where your IGP fast-reroute protection ends — before an outage reveals it.**
 
@@ -21,19 +34,11 @@ cd mpls-resilience-toolkit
 python3 mpls_resilience.py audit example_topology.json
 ```
 
-The bundled **fictional** topology produces:
+### Example audit
 
-```text
-MPLS RESILIENCE TOOLKIT — OFFLINE ESTIMATE
-Routers: 6 | Links: 7/8 active
-Unreachable ordered pairs at baseline: 0
-Link-protecting local LFA: 22/30 (73.33%)
-Node-protecting local LFA: 8/16 (50.00%)
-Post-convergence link-failure reachability: 24/30
-Post-convergence node-failure reachability: 10/16
-MPLS endpoint audit findings (including unknowns): 10
-Coverage is modelled IGP feasibility, not verified dataplane FRR or SLA.
-```
+![Rendered CLI output showing 73.33% link protection, 50% node protection and 10 endpoint findings in a fictional six-router network](cli-audit.png)
+
+*Visual rendering of the actual CLI output from the bundled synthetic topology, not live network metrics.*
 
 Export detailed results:
 
@@ -52,6 +57,36 @@ python3 mpls_resilience.py path example_topology.json --source CORE-A --destinat
 The path command exits 2 when the destination is unreachable, 1 for invalid input,
 and 0 otherwise. Audit exits 1 for invalid input/output errors and 0 on success;
 it does not use protection coverage as a pass/fail threshold.
+
+### Failure simulation
+
+![Rendered actual path command output: CORE-A reaches PE-EAST through PE-SOUTH after the CORE-A to CORE-B link fails, metric 25](cli-failure.png)
+
+*Actual post-convergence path command output, rendered for readability.*
+
+## Failure Lab
+
+Turn your audit into a self-contained interactive HTML dashboard. No web server,
+installation of frontend libraries, or internet access is needed.
+
+```sh
+python3 mpls_resilience.py audit example_topology.json --format html --output resilience-report.html
+```
+
+Open `resilience-report.html` in Chrome, Firefox, Safari or another modern browser.
+You can also download [the generated fictional example report](failure-lab.html)
+and open it locally. GitHub displays HTML source rather than running the dashboard.
+
+- See link and node LFA coverage, active adjacencies, and endpoint observations.
+- Pick a source, destination and primary next hop; switch between link and
+  node failure to see eligible local alternates directly on the topology.
+- Compare pre-failure metric with modelled post-convergence reachability.
+- Inspect the endpoint findings table without uploading topology data anywhere.
+
+The dashboard uses the same Python analysis results as the CLI. Topology layouts
+are simplified; on large graphs router labels are omitted to reduce clutter.
+The output embeds the supplied topology, so do not share real-network reports
+without sanitisation and authorisation.
 
 ## Input format
 
@@ -147,4 +182,4 @@ improvements, particularly topology adapters, realistic synthetic scenarios
 and independent verification of coverage algorithms. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Developed in Zambia by Ian Finch as an independent, vendor-neutral tool.
-MIT licensed.
+MIT licensed. The repository banner is AI-generated original artwork.

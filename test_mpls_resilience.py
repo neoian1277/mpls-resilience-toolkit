@@ -2,6 +2,8 @@ import io
 import json
 import random
 import unittest
+import re
+from resilience_dashboard import render_dashboard
 from mpls_resilience import Topology, TopologyError, analyze, audit_links, shortest_paths, simulate, write_cases
 
 def topology(routers, edges):
@@ -121,6 +123,27 @@ class AuditTests(unittest.TestCase):
         write_cases(r,output)
         self.assertIn("source,destination,primary",output.getvalue())
         self.assertEqual(len(output.getvalue().splitlines()),3)
+
+class DashboardTests(unittest.TestCase):
+    def test_embedded_report_matches_engine(self):
+        t = topology(["A", "B", "C"], [("A", "B", 2), ("B", "C", 3)])
+        report = analyze(t)
+        html = render_dashboard(t, report)
+        embedded = re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S)
+        self.assertIsNotNone(embedded)
+        payload = json.loads(embedded.group(1))
+        self.assertEqual(payload["summary"], report["summary"])
+        self.assertEqual(payload["cases"], report["cases"])
+        self.assertEqual(payload["routers"], ["A", "B", "C"])
+        self.assertIn("default-src 'none'", html)
+
+    def test_router_ids_cannot_close_data_script(self):
+        hostile = "</script><img src=x onerror=alert(1)>"
+        t = topology(["A", hostile], [("A", hostile, 1)])
+        html = render_dashboard(t, analyze(t))
+        self.assertNotIn(hostile, html)
+        embedded = re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S)
+        self.assertIn(hostile, json.loads(embedded.group(1))["routers"])
 
 if __name__ == "__main__":
     unittest.main()
