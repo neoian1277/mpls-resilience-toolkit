@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpls-resilience-toolkit"
+version = "0.1.0"
+description = "Offline point-to-point IGP local LFA and resilience audit toolkit"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+authors = [{name = "Ian Finch"}]
+dependencies = []
+
+[project.scripts]
+mpls-resilience = "mpls_resilience:main"
+
+[project.urls]
+Repository = "https://github.com/neoian1277/mpls-resilience-toolkit"
+
+[tool.setuptools]
+py-modules = ["mpls_resilience"]

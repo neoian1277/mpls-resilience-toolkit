@@ -1,0 +1,13 @@
+{
+  "routers": ["CORE-A", "CORE-B", "PE-NORTH", "PE-SOUTH", "PE-EAST", "PE-WEST"],
+  "links": [
+    {"a":"CORE-A","b":"CORE-B","cost":10,"mpls":true,"a_status":{"ldp_sync":"enabled","bfd":"up"},"b_status":{"ldp_sync":"enabled","bfd":"up"}},
+    {"a":"CORE-A","b":"PE-NORTH","cost":10,"mpls":true,"a_status":{"ldp_sync":"disabled","bfd":"disabled"},"b_status":{"ldp_sync":"enabled","bfd":"up"}},
+    {"a":"CORE-B","b":"PE-NORTH","cost":15,"mpls":true,"a_status":{"ldp_sync":"enabled","bfd":"up"},"b_status":{"ldp_sync":"enabled","bfd":"up"}},
+    {"a":"CORE-A","b":"PE-SOUTH","cost":10,"mpls":true,"a_status":{"ldp_sync":"enabled","bfd":"up"},"b_status":{"ldp_sync":"unknown","bfd":"unknown"}},
+    {"a":"CORE-B","b":"PE-EAST","cost_ab":12,"cost_ba":14,"mpls":true,"a_status":{"ldp_sync":"enabled","bfd":"up"},"b_status":{"ldp_sync":"enabled","bfd":"up"}},
+    {"a":"PE-SOUTH","b":"PE-EAST","cost":15,"mpls":true,"a_status":{"ldp_sync":"enabled","bfd":"up"},"b_status":{"ldp_sync":"disabled","bfd":"down"}},
+    {"a":"PE-NORTH","b":"PE-WEST","cost":20,"mpls":true,"a_status":{"ldp_sync":"enabled","bfd":"up"},"b_status":{"ldp_sync":"enabled","bfd":"up"}},
+    {"a":"PE-WEST","b":"PE-SOUTH","cost":25,"up":false,"mpls":true}
+  ]
+}
